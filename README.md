@@ -33,7 +33,7 @@
 | `stubs/iam_stub.py` | 统一身份（S2-IAM）接口桩，纯内存，不联网 |
 | `tools/make_demo_evidence.py` | 生成示例证据文件 |
 | `tools/render_demo.py` | 由审计结果生成填写示例 |
-| `tests/` | pytest 用例，49 个 |
+| `tests/` | pytest 用例，53 个（含 4 个观测通道的安全约束对照） |
 | `docs/checks/` | 全部实跑日志：审计、校验、测试 |
 
 ## 三、环境与依赖
@@ -133,7 +133,7 @@ python tools/verify_checklist.py --selftest
 python tools/verify_pdf.py
 ```
 
-实测结果：pytest 49 个用例全部通过；`verify_checklist.py --selftest` 51 条检查全部通过；`verify_pdf.py` 9 条检查全部通过，PDF 7 页，抽出 7388 个字符。日志分别在 `docs/checks/pytest.log`、`docs/checks/verify-checklist.log`、`docs/checks/verify-pdf.log`。
+实测结果：pytest 53 个用例全部通过；`verify_checklist.py --selftest` 51 条检查全部通过；`verify_pdf.py` 9 条检查全部通过，PDF 7 页，抽出 7388 个字符。日志分别在 `docs/checks/pytest.log`、`docs/checks/verify-checklist.log`、`docs/checks/verify-pdf.log`。
 
 `--selftest` 是关键：它把配置改坏再要求校验报错，避免出现「永远绿」的假校验。它覆盖项数降到 35、抹掉一个组、某项判定方式为空、判定方式写成确认正常、阈值改成 5 但文档仍写 3、文档删掉放行规则章节六种改坏方式，每种都要求检查报红。
 
@@ -168,10 +168,11 @@ python tools/verify_pdf.py
 - 不含任何密钥、口令、内网地址、本机绝对路径；配置只从环境变量读取。
 - 示例中的业务表结构遵循统一约定：主键 `id`、`org_id`、`site_id`、`created_at`、`created_by`、`updated_at`、`deleted_at`；金额一律以分存整数。
 - 判定引擎只做只读观测，不写目标系统。
+- HTTP 观测通道是显式选项，默认不启用，必须指定 `--base-url` 才会实例化；构造时强制要求 https 地址、拒绝地址里带凭据，只发匿名 GET，不带 cookie、不带授权头、不带请求体，也只保留状态码、跳转地址与证书到期日，不保留响应体。需要业务数据的项由只读数据适配器提供，不走该通道。
 
 ## 八、已知限制
 
 - 9 个纯人工取证项没有自动判定器，只能靠现场取证与人工登记，脚本只校验证据文件是否存在、是否为空、字段是否齐全。
 - HTTP 实探通道需要可访问的目标环境与一张受信任的证书，示例默认不使用该通道；跨企业越权、证书天数、端口可达这几类项在真实环境运行时才产生真实取值。
 - 抽样结论代表总体，样本量固定写死；总体规模变化很大时应先改判定方式说明再改配置，两者要一起改。
-- PDF 由本机浏览器打印，不同浏览器版本的字号与分页可能略有差异，内容由 `verify_pdf.py` 逐项核对。
+- PDF 由本机浏览器打印，不同浏览器版本的字号与分页可能略有差异，因此 PDF 的字节数与页数只作为本次实跑记录，不作承诺；可核对的是内容，由 `verify_pdf.py` 逐项断言标题、放行规则章节、不通过阈值、44 个编号与签署区都在 PDF 文本内。

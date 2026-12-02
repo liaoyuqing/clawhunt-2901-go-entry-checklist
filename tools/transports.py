@@ -53,11 +53,28 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class HttpTransport:
-    """Probes a real environment over HTTPS plus raw socket checks."""
+    """Probes a real environment over HTTPS plus raw socket checks.
+
+    Opt in only: it is never selected by default and needs an explicit --base-url.
+
+    Hard limits, enforced here rather than left to the caller:
+      - the scheme must be https, so a plaintext probe cannot leak anything;
+      - credentials must not be embedded in the URL;
+      - only anonymous GET requests are sent, with no cookie, no authorization header
+        and no request body, so the probe carries no member data and no secret;
+      - only status codes, hop URLs and certificate dates are kept, never responses.
+
+    Items that need business data are refused with UnsupportedChecker and served by a
+    read-only data adapter instead of being pulled over the network.
+    """
 
     name = "http"
 
     def __init__(self, base_url: str, timeout: float = 8.0) -> None:
+        if not base_url.startswith("https://"):
+            raise ValueError("HTTP 观测通道只接受 https 地址，明文探测未实现")
+        if "@" in base_url.split("//", 1)[-1].split("/", 1)[0]:
+            raise ValueError("地址里不能带账号口令，观测通道不接受凭据")
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
 
