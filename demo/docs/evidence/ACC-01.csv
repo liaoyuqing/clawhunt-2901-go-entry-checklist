@@ -1,0 +1,6 @@
+item_id,sample_no,expect,actual,result
+ACC-01,1,与规则一致,与规则一致,pass
+ACC-01,2,与规则一致,与规则一致,pass
+ACC-01,3,与规则一致,与规则一致,pass
+ACC-01,4,与规则一致,与规则一致,pass
+ACC-01,5,与规则一致,与规则一致,pass

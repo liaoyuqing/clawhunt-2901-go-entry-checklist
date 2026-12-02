@@ -1,0 +1,3 @@
+item=ACC-05
+result=pass
+measured=跨企业请求 2 条均返回 403，响应体不含对方企业标识

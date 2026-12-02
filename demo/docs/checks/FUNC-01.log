@@ -1,0 +1,3 @@
+item=FUNC-01
+result=pass
+measured=4 条断言全部通过，含连续 5 次错误口令后锁定

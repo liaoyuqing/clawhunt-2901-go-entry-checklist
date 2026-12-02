@@ -1,0 +1,3 @@
+item=FUNC-03
+result=pass
+measured=5 条断言全部通过，第 3 人报名返回 409

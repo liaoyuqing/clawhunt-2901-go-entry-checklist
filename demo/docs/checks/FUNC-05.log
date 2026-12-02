@@ -1,0 +1,3 @@
+item=FUNC-05
+result=pass
+measured=6 条查询全部首位命中，命中率 100%

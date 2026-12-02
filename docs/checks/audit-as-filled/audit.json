@@ -1,0 +1,688 @@
+{
+  "meta": {
+    "doc_id": "S4-GO-002-ENTRY",
+    "judgment_day": "2026-12-02"
+  },
+  "decision": {
+    "releasable": false,
+    "blockers": [
+      "必须项不通过：SUP-05"
+    ],
+    "release_day": "2026-12-04",
+    "counts": {
+      "total": 44,
+      "must_total": 32,
+      "must_pass": 31,
+      "must_fail": 1,
+      "should_total": 12,
+      "should_pass": 11,
+      "should_fail": 1,
+      "should_threshold": 3,
+      "pending": 0
+    },
+    "groups": {
+      "ENV": {
+        "total": 8,
+        "pass": 8,
+        "fail": 0,
+        "pending": 0
+      },
+      "ACC": {
+        "total": 8,
+        "pass": 8,
+        "fail": 0,
+        "pending": 0
+      },
+      "DATA": {
+        "total": 7,
+        "pass": 7,
+        "fail": 0,
+        "pending": 0
+      },
+      "FUNC": {
+        "total": 8,
+        "pass": 8,
+        "fail": 0,
+        "pending": 0
+      },
+      "SUP": {
+        "total": 6,
+        "pass": 5,
+        "fail": 1,
+        "pending": 0
+      },
+      "TRAIN": {
+        "total": 7,
+        "pass": 6,
+        "fail": 1,
+        "pending": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "ENV-01",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "database_instance 试运行=pg-trial-7c1a 生产=pg-prod-4d92；cache_instance 试运行=rc-trial-31f 生产=rc-prod-88b0；object_bucket 试运行=bkt-sy-trial-01 生产=bkt-prd-prod-07",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ENV-01.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-02",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "/admin/console 返回 403（期望 403/404）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ENV-02.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-03",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "共 1 跳，明文跳数 0，末跳 200，跳数上限 3",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ENV-03.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-04",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "trial.member-platform.test 到期 2027-03-18，判定日 2026-12-02，剩余 106 天（下限 60 天）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ENV-04.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-05",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "missing 0 个，empty 0 个，default_like 0 个；基准键 24 个",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ENV-05.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-06",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "/object/public-link 返回 403（期望 403）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ENV-06.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-07",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "5432 端口 不可连接；6379 端口 不可连接",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ENV-07.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-08",
+        "group": "ENV",
+        "must": false,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "5 个网络环境全部登录成功，首屏可交互耗时最长 2.1 秒（上限 3 秒）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ENV-08.csv"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-01",
+        "group": "ACC",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "抽样 10 条，缺陷 0 条（上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ACC-01.csv"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-02",
+        "group": "ACC",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "抽样 10 条，缺陷 0 条（上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ACC-02.csv"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-03",
+        "group": "ACC",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "super_admin_count 实测 2，判定 <= 2",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ACC-03.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-04",
+        "group": "ACC",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "unregistered_test_accounts 0，disabled_but_active 0（每项上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ACC-04.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-05",
+        "group": "ACC",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "cross_tenant_denied 断言 3 条，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ACC-05.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-06",
+        "group": "ACC",
+        "must": false,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "status_mismatch 实测 0，判定 == 0",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ACC-06.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-07",
+        "group": "ACC",
+        "must": false,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "抽样 5 条，缺陷 0 条（上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ACC-07.csv"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-08",
+        "group": "ACC",
+        "must": false,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "抽样 8 条，缺陷 0 条（上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ACC-08.csv"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-01",
+        "group": "DATA",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "row_diff 0，field_diff 0（每项上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/DATA-01.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-02",
+        "group": "DATA",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "org_name_null_rate 实测 0，判定 <= 0",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/DATA-02.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-03",
+        "group": "DATA",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "missing 0，extra 0，duplicate_code 0（每项上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/DATA-03.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-04",
+        "group": "DATA",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "dev_residual 0（每项上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/DATA-04.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-05",
+        "group": "DATA",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "noncompliant_tables 0，float_columns 0（每项上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/DATA-05.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-06",
+        "group": "DATA",
+        "must": false,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "migration_idempotent 断言 4 条，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/DATA-06.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-07",
+        "group": "DATA",
+        "must": false,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "backup_restore 断言 3 条，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/DATA-07.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-01",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "login 断言 4 条，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-01.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-02",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "member_profile 断言 5 条，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-02.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-03",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "event_signup 断言 5 条，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-03.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-04",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "opportunity_flow 断言 4 条，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-04.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-05",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "knowledge_search 断言 2 条，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-05.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-06",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "miniapp_auth 断言 3 条，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-06.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-07",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "smoke_all 断言 6 条，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-07.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-08",
+        "group": "FUNC",
+        "must": false,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "smoke_env_tag 断言 2 条，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-08.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "SUP-01",
+        "group": "SUP",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "feedback_ticket 断言 2 条，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/SUP-01.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "SUP-02",
+        "group": "SUP",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "四级分级规则已发布，每级含定义、响应时限、恢复时限、升级条件",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/SUP-02.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "SUP-03",
+        "group": "SUP",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "值班表覆盖 2026-12-05 至 2026-12-11，抽检 3 个班次全部可联系",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/SUP-03.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "SUP-04",
+        "group": "SUP",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "三级升级路径齐全，抽检 3 个角色均有在岗替补",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/SUP-04.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "SUP-05",
+        "group": "SUP",
+        "must": true,
+        "verdict": "fail",
+        "source": "manual",
+        "measured": "alert_drill 断言 2 条，失败 1 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/SUP-05.png"
+        ],
+        "reasons": [],
+        "remediation": {
+          "plan": "把告警路由从每小时聚合改为即时推送，并为核心接口补充两条阈值规则；改完后重跑一次演练，以新的送达耗时为准",
+          "owner": "运维负责人（示例姓名）",
+          "due": "2026-12-04"
+        }
+      },
+      {
+        "id": "SUP-06",
+        "group": "SUP",
+        "must": false,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "over_scoped_grants 实测 0，判定 == 0",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/SUP-06.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "TRAIN-01",
+        "group": "TRAIN",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "应到 42 人实到 39 人，签到率 92.9%，3 名缺席人员已排补训日期",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-01.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "TRAIN-02",
+        "group": "TRAIN",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "pass_rate 实测 93%（28/30），下限 80%",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-02.csv"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "TRAIN-03",
+        "group": "TRAIN",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "FAQ 已发布 12 条，覆盖首周 10 类高频问题",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-03.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "TRAIN-04",
+        "group": "TRAIN",
+        "must": false,
+        "verdict": "fail",
+        "source": "manual",
+        "measured": "receipt_rate 实测 70%（7/10），下限 80%",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-04.csv"
+        ],
+        "reasons": [],
+        "remediation": {
+          "plan": "对未回执的 3 位种子会员电话二次触达并补发短信模板，回执率重新统计后再判定",
+          "owner": "培训负责人（示例姓名）",
+          "due": "2026-12-03"
+        }
+      },
+      {
+        "id": "TRAIN-05",
+        "group": "TRAIN",
+        "must": false,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "3 名管理员完成四项操作培训，实操记录齐全",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-05.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "TRAIN-06",
+        "group": "TRAIN",
+        "must": false,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "抽检 10 处截图与菜单路径，不一致 0 处",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-06.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "TRAIN-07",
+        "group": "TRAIN",
+        "must": false,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "员工版与会员版两套话术已交底，3 名值班人复述一致",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-07.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      }
+    ]
+  }
+}

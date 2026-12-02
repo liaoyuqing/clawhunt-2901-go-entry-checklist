@@ -1,0 +1,3 @@
+item=FUNC-02
+result=pass
+measured=5 条断言全部通过，软删除后物理行仍在

@@ -1,0 +1,3 @@
+item=ENV-03
+result=pass
+measured=明文请求 1 跳即跳转到 HTTPS，末跳 200，跳数 1（上限 3）

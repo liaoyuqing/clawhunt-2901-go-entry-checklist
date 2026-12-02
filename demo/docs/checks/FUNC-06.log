@@ -1,0 +1,3 @@
+item=FUNC-06
+result=pass
+measured=3 条断言全部通过，凭证重放返回 401

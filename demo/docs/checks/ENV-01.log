@@ -1,0 +1,3 @@
+item=ENV-01
+result=pass
+measured=三项实例标识全部不同：数据库 pg-trial-7c1a 与 pg-prod-4d92，缓存 rc-trial-31f 与 rc-prod-88b0，桶 bkt-sy-trial-01 与 bkt-prd-prod-07

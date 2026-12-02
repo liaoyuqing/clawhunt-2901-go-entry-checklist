@@ -1,0 +1,714 @@
+{
+  "meta": {
+    "doc_id": "S4-GO-002-ENTRY",
+    "judgment_day": "2026-12-02"
+  },
+  "decision": {
+    "releasable": false,
+    "blockers": [
+      "必须项不通过：ACC-01、ACC-02、ACC-03、ACC-04、TRAIN-02",
+      "未判定项：ENV-01、ENV-02、ENV-03、ENV-04、ENV-05、ENV-06、ENV-07、ENV-08、DATA-01、DATA-02、DATA-03、DATA-04、DATA-05、DATA-06、DATA-07、FUNC-01、FUNC-02、FUNC-03、FUNC-04、FUNC-05、FUNC-06、FUNC-07、FUNC-08、SUP-01、SUP-02、SUP-03、SUP-04、SUP-05、SUP-06、TRAIN-01、TRAIN-03、TRAIN-05、TRAIN-06、TRAIN-07",
+      "建议项不通过 4 项，超过阈值 3 项",
+      "ACC-01 缺少补救计划",
+      "ACC-01 缺少补救责任人",
+      "ACC-01 缺少补救完成日期",
+      "ACC-02 缺少补救计划",
+      "ACC-02 缺少补救责任人",
+      "ACC-02 缺少补救完成日期",
+      "ACC-03 缺少补救计划",
+      "ACC-03 缺少补救责任人",
+      "ACC-03 缺少补救完成日期",
+      "ACC-04 缺少补救计划",
+      "ACC-04 缺少补救责任人",
+      "ACC-04 缺少补救完成日期",
+      "ACC-06 缺少补救计划",
+      "ACC-06 缺少补救责任人",
+      "ACC-06 缺少补救完成日期",
+      "ACC-07 缺少补救计划",
+      "ACC-07 缺少补救责任人",
+      "ACC-07 缺少补救完成日期",
+      "ACC-08 缺少补救计划",
+      "ACC-08 缺少补救责任人",
+      "ACC-08 缺少补救完成日期",
+      "TRAIN-02 缺少补救计划",
+      "TRAIN-02 缺少补救责任人",
+      "TRAIN-02 缺少补救完成日期"
+    ],
+    "release_day": "2026-12-04",
+    "counts": {
+      "total": 44,
+      "must_total": 32,
+      "must_pass": 27,
+      "must_fail": 5,
+      "should_total": 12,
+      "should_pass": 8,
+      "should_fail": 4,
+      "should_threshold": 3,
+      "pending": 34
+    },
+    "groups": {
+      "ENV": {
+        "total": 8,
+        "pass": 0,
+        "fail": 0,
+        "pending": 8
+      },
+      "ACC": {
+        "total": 8,
+        "pass": 1,
+        "fail": 7,
+        "pending": 0
+      },
+      "DATA": {
+        "total": 7,
+        "pass": 0,
+        "fail": 0,
+        "pending": 7
+      },
+      "FUNC": {
+        "total": 8,
+        "pass": 0,
+        "fail": 0,
+        "pending": 8
+      },
+      "SUP": {
+        "total": 6,
+        "pass": 0,
+        "fail": 0,
+        "pending": 6
+      },
+      "TRAIN": {
+        "total": 7,
+        "pass": 0,
+        "fail": 2,
+        "pending": 5
+      }
+    },
+    "rows": [
+      {
+        "id": "ENV-01",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "三项实例标识全部不同：数据库 pg-trial-7c1a 与 pg-prod-4d92，缓存 rc-trial-31f 与 rc-prod-88b0，桶 bkt-sy-trial-01 与 bkt-prd-prod-07",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ENV-01.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-02",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "公网访问管理入口返回 403；业务域名 trial.member-platform.test 与生产域名不同",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ENV-02.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-03",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "明文请求 1 跳即跳转到 HTTPS，末跳 200，跳数 1（上限 3）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ENV-03.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-04",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "证书到期 2027-03-18，判定日 2026-12-02，剩余 106 天（下限 60 天）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ENV-04.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-05",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "基准键 24 个：缺失 0，空值 0，命中默认口令清单 0",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ENV-05.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-06",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "匿名请求对象直链返回 403；桶策略公共读条目 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ENV-06.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-07",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "公网侧 5432 与 6379 均连接被拒；安全组入站来源为应用子网",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ENV-07.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-08",
+        "group": "ENV",
+        "must": false,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "5 个网络环境全部登录成功，首屏可交互耗时最长 2.1 秒（上限 3 秒）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ENV-08.csv"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-01",
+        "group": "ACC",
+        "must": true,
+        "verdict": "fail",
+        "source": "probe",
+        "measured": "抽样 10 条，缺陷 7 条（上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ACC-01.csv"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-02",
+        "group": "ACC",
+        "must": true,
+        "verdict": "fail",
+        "source": "probe",
+        "measured": "抽样 6 条，缺陷 1 条（上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ACC-02.csv"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-03",
+        "group": "ACC",
+        "must": true,
+        "verdict": "fail",
+        "source": "probe",
+        "measured": "super_admin_count 实测 3，判定 <= 2",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ACC-03.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-04",
+        "group": "ACC",
+        "must": true,
+        "verdict": "fail",
+        "source": "probe",
+        "measured": "unregistered_test_accounts 1，disabled_but_active 2（每项上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ACC-04.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-05",
+        "group": "ACC",
+        "must": true,
+        "verdict": "pass",
+        "source": "probe",
+        "measured": "cross_tenant_denied 断言 2 条，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ACC-05.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-06",
+        "group": "ACC",
+        "must": false,
+        "verdict": "fail",
+        "source": "probe",
+        "measured": "status_mismatch 实测 2，判定 == 0",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ACC-06.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-07",
+        "group": "ACC",
+        "must": false,
+        "verdict": "fail",
+        "source": "probe",
+        "measured": "抽样 5 条，缺陷 5 条（上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ACC-07.csv"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ACC-08",
+        "group": "ACC",
+        "must": false,
+        "verdict": "fail",
+        "source": "probe",
+        "measured": "抽样 8 条，缺陷 4 条（上限 0）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/ACC-08.csv"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-01",
+        "group": "DATA",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "逐表行数差 0，抽样 10 条字段差异 0",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/DATA-01.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-02",
+        "group": "DATA",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "企业名称空值率 0%，联系人姓名空值率 0.4%，手机号空值率 0.6%（上限 1%）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/DATA-02.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-03",
+        "group": "DATA",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "缺失 0，多余 0，重复编码 0",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/DATA-03.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-04",
+        "group": "DATA",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "开发测试来源未删除业务行 0 行",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/DATA-04.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-05",
+        "group": "DATA",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "不合规表 0 张，浮点金额列 0 列",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/DATA-05.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-06",
+        "group": "DATA",
+        "must": false,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "两次迁移退出码 0，行数与校验和一致",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/DATA-06.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "DATA-07",
+        "group": "DATA",
+        "must": false,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "当日全量备份存在，恢复后核心表行数一致，恢复耗时 12 分 30 秒",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/DATA-07.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-01",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "4 条断言全部通过，含连续 5 次错误口令后锁定",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-01.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-02",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "5 条断言全部通过，软删除后物理行仍在",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-02.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-03",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "5 条断言全部通过，第 3 人报名返回 409",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-03.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-04",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "4 条断言全部通过，跳级推进返回 422",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-04.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-05",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "6 条查询全部首位命中，命中率 100%",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-05.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-06",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "3 条断言全部通过，凭证重放返回 401",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-06.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-07",
+        "group": "FUNC",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "六条核心链路全部通过，失败 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-07.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "FUNC-08",
+        "group": "FUNC",
+        "must": false,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "报告头部环境标识为 trial，执行时间 2026-12-02",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/FUNC-08.log"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "SUP-01",
+        "group": "SUP",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "反馈提交 4 分钟后生成工单 TK-2026-1202-007",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/SUP-01.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "SUP-02",
+        "group": "SUP",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "四级分级规则已发布，每级含定义、响应时限、恢复时限、升级条件",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/SUP-02.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "SUP-03",
+        "group": "SUP",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "值班表覆盖 2026-12-05 至 2026-12-11，抽检 3 个班次全部可联系",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/SUP-03.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "SUP-04",
+        "group": "SUP",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "三级升级路径齐全，抽检 3 个角色均有在岗替补",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/SUP-04.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "SUP-05",
+        "group": "SUP",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "演练告警于 15:21 触发，15:34 才送达值班人，送达耗时 13 分（上限 5 分）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/SUP-05.png"
+        ],
+        "reasons": [],
+        "remediation": {
+          "plan": "把告警路由从每小时聚合改为即时推送，并为核心接口补充两条阈值规则；改完后重跑一次演练，以新的送达耗时为准",
+          "owner": "运维负责人（示例姓名）",
+          "due": "2026-12-04"
+        }
+      },
+      {
+        "id": "SUP-06",
+        "group": "SUP",
+        "must": false,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "客服账号可见菜单 6 项，越权可见项 0，超出范围的接口授权 0 条",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/SUP-06.png"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "TRAIN-01",
+        "group": "TRAIN",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "应到 42 人实到 39 人，签到率 92.9%，3 名缺席人员已排补训日期",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-01.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "TRAIN-02",
+        "group": "TRAIN",
+        "must": true,
+        "verdict": "fail",
+        "source": "probe",
+        "measured": "pass_rate 实测 60%（9/15），下限 80%",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-02.csv"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "TRAIN-03",
+        "group": "TRAIN",
+        "must": true,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "FAQ 已发布 12 条，覆盖首周 10 类高频问题",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-03.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "TRAIN-04",
+        "group": "TRAIN",
+        "must": false,
+        "verdict": "fail",
+        "source": "probe",
+        "measured": "receipt_rate 实测 60%（6/10），下限 80%",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-04.csv"
+        ],
+        "reasons": [],
+        "remediation": {
+          "plan": "对未回执的 3 位种子会员电话二次触达并补发短信模板，回执率重新统计后再判定",
+          "owner": "培训负责人（示例姓名）",
+          "due": "2026-12-03"
+        }
+      },
+      {
+        "id": "TRAIN-05",
+        "group": "TRAIN",
+        "must": false,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "3 名管理员完成四项操作培训，实操记录齐全",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-05.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "TRAIN-06",
+        "group": "TRAIN",
+        "must": false,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "抽检 10 处截图与菜单路径，不一致 0 处",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-06.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "TRAIN-07",
+        "group": "TRAIN",
+        "must": false,
+        "verdict": "pending",
+        "source": "none",
+        "measured": "员工版与会员版两套话术已交底，3 名值班人复述一致",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/evidence/TRAIN-07.md"
+        ],
+        "reasons": [],
+        "remediation": {}
+      }
+    ]
+  }
+}

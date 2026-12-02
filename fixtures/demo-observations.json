@@ -1,0 +1,461 @@
+{
+  "meta": {
+    "label": "演示用原始观测（虚构数据）",
+    "captured_at": "2026-12-02T15:40:00+08:00",
+    "environment": "trial",
+    "host": "trial.member-platform.test",
+    "note": "全部为虚构观测值，仅用于演示判定链路，不对应任何真实系统。"
+  },
+  "items": {
+    "ENV-01": {
+      "left": {
+        "database_instance": "pg-trial-7c1a",
+        "cache_instance": "rc-trial-31f",
+        "object_bucket": "bkt-sy-trial-01"
+      },
+      "right": {
+        "database_instance": "pg-prod-4d92",
+        "cache_instance": "rc-prod-88b0",
+        "object_bucket": "bkt-prd-prod-07"
+      }
+    },
+    "ENV-02": {
+      "status": 403
+    },
+    "ENV-03": {
+      "hops": [
+        {
+          "scheme": "https",
+          "status": 200,
+          "url": "https://trial.member-platform.test/"
+        }
+      ]
+    },
+    "ENV-04": {
+      "domain": "trial.member-platform.test",
+      "not_after": "2027-03-18"
+    },
+    "ENV-05": {
+      "total_keys": 24,
+      "missing": [],
+      "empty": [],
+      "default_like": []
+    },
+    "ENV-06": {
+      "status": 403
+    },
+    "ENV-07": {
+      "ports": {
+        "5432": {
+          "reachable": false
+        },
+        "6379": {
+          "reachable": false
+        }
+      }
+    },
+    "ACC-01": {
+      "sample_size": 10,
+      "defects": []
+    },
+    "ACC-02": {
+      "sample_size": 10,
+      "defects": []
+    },
+    "ACC-03": {
+      "value": 2
+    },
+    "ACC-04": {
+      "metrics": {
+        "unregistered_test_accounts": 0,
+        "disabled_but_active": 0
+      }
+    },
+    "ACC-05": {
+      "scenario": "cross_tenant_denied",
+      "assertions": [
+        {
+          "name": "企业乙账号读取企业甲会员档案详情",
+          "expect": 403,
+          "actual": 403,
+          "ok": true
+        },
+        {
+          "name": "企业乙账号列举企业甲会员档案",
+          "expect": 403,
+          "actual": 403,
+          "ok": true
+        },
+        {
+          "name": "响应体不含企业甲标识",
+          "expect": "absent",
+          "actual": "absent",
+          "ok": true
+        }
+      ]
+    },
+    "ACC-06": {
+      "value": 0
+    },
+    "ACC-07": {
+      "sample_size": 5,
+      "defects": []
+    },
+    "ACC-08": {
+      "sample_size": 8,
+      "defects": []
+    },
+    "DATA-01": {
+      "metrics": {
+        "row_diff": 0,
+        "field_diff": 0
+      }
+    },
+    "DATA-02": {
+      "value": 0
+    },
+    "DATA-03": {
+      "metrics": {
+        "missing": 0,
+        "extra": 0,
+        "duplicate_code": 0
+      }
+    },
+    "DATA-04": {
+      "metrics": {
+        "dev_residual": 0
+      }
+    },
+    "DATA-05": {
+      "metrics": {
+        "noncompliant_tables": 0,
+        "float_columns": 0
+      }
+    },
+    "DATA-06": {
+      "scenario": "migration_idempotent",
+      "assertions": [
+        {
+          "name": "首次执行退出码",
+          "expect": 0,
+          "actual": 0,
+          "ok": true
+        },
+        {
+          "name": "第二次执行退出码",
+          "expect": 0,
+          "actual": 0,
+          "ok": true
+        },
+        {
+          "name": "两次行数一致",
+          "expect": "equal",
+          "actual": "equal",
+          "ok": true
+        },
+        {
+          "name": "两次校验和一致",
+          "expect": "equal",
+          "actual": "equal",
+          "ok": true
+        }
+      ]
+    },
+    "DATA-07": {
+      "scenario": "backup_restore",
+      "assertions": [
+        {
+          "name": "当日全量备份存在",
+          "expect": true,
+          "actual": true,
+          "ok": true
+        },
+        {
+          "name": "恢复后核心表行数一致",
+          "expect": "equal",
+          "actual": "equal",
+          "ok": true
+        },
+        {
+          "name": "恢复耗时记录",
+          "expect": "present",
+          "actual": "present",
+          "ok": true
+        }
+      ]
+    },
+    "FUNC-01": {
+      "scenario": "login",
+      "assertions": [
+        {
+          "name": "正确口令登录返回 200 并下发会话",
+          "expect": 200,
+          "actual": 200,
+          "ok": true
+        },
+        {
+          "name": "退出后旧会话请求返回 401",
+          "expect": 401,
+          "actual": 401,
+          "ok": true
+        },
+        {
+          "name": "连续 5 次错误口令后返回 423",
+          "expect": 423,
+          "actual": 423,
+          "ok": true
+        },
+        {
+          "name": "锁定期间正确口令返回 423",
+          "expect": 423,
+          "actual": 423,
+          "ok": true
+        }
+      ]
+    },
+    "FUNC-02": {
+      "scenario": "member_profile",
+      "assertions": [
+        {
+          "name": "创建返回 201 并给出编号",
+          "expect": 201,
+          "actual": 201,
+          "ok": true
+        },
+        {
+          "name": "按编号查回字段一致",
+          "expect": "equal",
+          "actual": "equal",
+          "ok": true
+        },
+        {
+          "name": "编辑后回读一致",
+          "expect": "equal",
+          "actual": "equal",
+          "ok": true
+        },
+        {
+          "name": "删除后详情返回 404",
+          "expect": 404,
+          "actual": 404,
+          "ok": true
+        },
+        {
+          "name": "物理行仍在且删除时间非空",
+          "expect": "present",
+          "actual": "present",
+          "ok": true
+        }
+      ]
+    },
+    "FUNC-03": {
+      "scenario": "event_signup",
+      "assertions": [
+        {
+          "name": "发布限额 2 人活动返回 201",
+          "expect": 201,
+          "actual": 201,
+          "ok": true
+        },
+        {
+          "name": "第 2 人报名成功",
+          "expect": 201,
+          "actual": 201,
+          "ok": true
+        },
+        {
+          "name": "第 3 人报名返回 409",
+          "expect": 409,
+          "actual": 409,
+          "ok": true
+        },
+        {
+          "name": "取消后名额释放",
+          "expect": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "name": "释放后可再次报名",
+          "expect": 201,
+          "actual": 201,
+          "ok": true
+        }
+      ]
+    },
+    "FUNC-04": {
+      "scenario": "opportunity_flow",
+      "assertions": [
+        {
+          "name": "创建商机返回 201",
+          "expect": 201,
+          "actual": 201,
+          "ok": true
+        },
+        {
+          "name": "按阶段顺序推进成功",
+          "expect": 200,
+          "actual": 200,
+          "ok": true
+        },
+        {
+          "name": "跳级推进返回 422",
+          "expect": 422,
+          "actual": 422,
+          "ok": true
+        },
+        {
+          "name": "变更归属人后历史保留",
+          "expect": "present",
+          "actual": "present",
+          "ok": true
+        }
+      ]
+    },
+    "FUNC-05": {
+      "scenario": "knowledge_search",
+      "assertions": [
+        {
+          "name": "关键词检索 3 条首位命中",
+          "expect": 3,
+          "actual": 3,
+          "ok": true
+        },
+        {
+          "name": "语义检索 3 条首位命中",
+          "expect": 3,
+          "actual": 3,
+          "ok": true
+        }
+      ]
+    },
+    "FUNC-06": {
+      "scenario": "miniapp_auth",
+      "assertions": [
+        {
+          "name": "登录凭证换取会话返回 200",
+          "expect": 200,
+          "actual": 200,
+          "ok": true
+        },
+        {
+          "name": "同一凭证重放返回 401",
+          "expect": 401,
+          "actual": 401,
+          "ok": true
+        },
+        {
+          "name": "过期会话请求返回 401",
+          "expect": 401,
+          "actual": 401,
+          "ok": true
+        }
+      ]
+    },
+    "FUNC-07": {
+      "scenario": "smoke_all",
+      "assertions": [
+        {
+          "name": "登录",
+          "expect": "pass",
+          "actual": "pass",
+          "ok": true
+        },
+        {
+          "name": "会员档案",
+          "expect": "pass",
+          "actual": "pass",
+          "ok": true
+        },
+        {
+          "name": "活动报名",
+          "expect": "pass",
+          "actual": "pass",
+          "ok": true
+        },
+        {
+          "name": "商机流转",
+          "expect": "pass",
+          "actual": "pass",
+          "ok": true
+        },
+        {
+          "name": "知识库检索",
+          "expect": "pass",
+          "actual": "pass",
+          "ok": true
+        },
+        {
+          "name": "小程序认证",
+          "expect": "pass",
+          "actual": "pass",
+          "ok": true
+        }
+      ]
+    },
+    "FUNC-08": {
+      "scenario": "smoke_env_tag",
+      "assertions": [
+        {
+          "name": "报告头部环境标识等于 trial",
+          "expect": "trial",
+          "actual": "trial",
+          "ok": true
+        },
+        {
+          "name": "执行时间落在判定日",
+          "expect": "2026-12-02",
+          "actual": "2026-12-02",
+          "ok": true
+        }
+      ]
+    },
+    "SUP-01": {
+      "scenario": "feedback_ticket",
+      "assertions": [
+        {
+          "name": "反馈提交返回 201",
+          "expect": 201,
+          "actual": 201,
+          "ok": true
+        },
+        {
+          "name": "工单在 30 分钟内可见",
+          "expect": "<=30min",
+          "actual": "4min",
+          "ok": true
+        }
+      ]
+    },
+    "SUP-05": {
+      "scenario": "alert_drill",
+      "assertions": [
+        {
+          "name": "演练告警已触发",
+          "expect": true,
+          "actual": true,
+          "ok": true
+        },
+        {
+          "name": "告警送达时间不超过 5 分钟",
+          "expect": "<=5min",
+          "actual": "13min",
+          "ok": false
+        }
+      ]
+    },
+    "SUP-06": {
+      "value": 0
+    },
+    "TRAIN-02": {
+      "rate": 0.93,
+      "matched": 28,
+      "total": 30
+    },
+    "TRAIN-04": {
+      "rate": 0.7,
+      "matched": 7,
+      "total": 10
+    }
+  }
+}
