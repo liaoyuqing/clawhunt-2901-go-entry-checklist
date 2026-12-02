@@ -33,7 +33,7 @@
 | `stubs/iam_stub.py` | 统一身份（S2-IAM）接口桩，纯内存，不联网 |
 | `tools/make_demo_evidence.py` | 生成示例证据文件 |
 | `tools/render_demo.py` | 由审计结果生成填写示例 |
-| `tests/` | pytest 用例，68 个（含 5 个 HTTP 通道地址约束、4 个内网目标拦截、3 个重放时效、5 个打印前惰性校验、2 个两套数据集同源对照） |
+| `tests/` | pytest 用例，70 个（含 5 个 HTTP 通道地址约束、4 个内网目标拦截、3 个重放时效、5 个打印前惰性校验、2 个两套数据集同源对照） |
 | `docs/checks/` | 全部实跑日志：审计、校验、测试 |
 
 ## 三、环境与依赖
@@ -144,7 +144,7 @@ python tools/verify_checklist.py --selftest
 python tools/verify_pdf.py
 ```
 
-实测结果：pytest 68 个用例全部通过；`verify_checklist.py --selftest` 51 条检查全部通过；`verify_pdf.py` 9 条检查全部通过，PDF 7 页，抽出 7388 个字符。日志分别在 `docs/checks/pytest.log`、`docs/checks/verify-checklist.log`、`docs/checks/verify-pdf.log`。
+实测结果：pytest 70 个用例全部通过；`verify_checklist.py --selftest` 51 条检查全部通过；`verify_pdf.py` 9 条检查全部通过，PDF 7 页，抽出 7388 个字符。日志分别在 `docs/checks/pytest.log`、`docs/checks/verify-checklist.log`、`docs/checks/verify-pdf.log`。
 
 `--selftest` 是关键：它把配置改坏再要求校验报错，避免出现「永远绿」的假校验。它覆盖项数降到 35、抹掉一个组、某项判定方式为空、判定方式写成确认正常、阈值改成 5 但文档仍写 3、文档删掉放行规则章节六种改坏方式，每种都要求检查报红。
 

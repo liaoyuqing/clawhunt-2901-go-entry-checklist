@@ -10,6 +10,19 @@
     "blockers": [
       "建议项不通过 4 项，超过阈值 3 项"
     ],
+    "gates": {
+      "must_gate": true,
+      "must_gate_rule": "必须项不通过 0 项才通过本门禁",
+      "must_total": 32,
+      "must_fail_count": 0,
+      "should_gate": false,
+      "should_gate_rule": "建议项不通过不超过 3 项才通过本门禁",
+      "should_total": 12,
+      "should_fail_count": 4,
+      "pending_gate": true,
+      "pending_rule": "未判定 0 项才通过本门禁",
+      "pending_count": 0
+    },
     "release_day": "2026-12-04",
     "counts": {
       "total": 44,

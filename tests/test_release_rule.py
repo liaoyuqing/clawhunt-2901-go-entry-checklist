@@ -142,8 +142,37 @@ def test_group_counts_add_up(config, root):
 def test_markdown_render_has_one_row_per_item(config, root):
     decision = decide(config, root, _records(config, None, []))
     rendered = release_rule.render_markdown(decision)
-    rows = [l for l in rendered.splitlines() if l.startswith("| ")][2:]
+    lines = rendered.splitlines()
+    start = next(i for i, l in enumerate(lines) if l.startswith("| 项 | 组 |"))
+    rows = lines[start + 2:]
+    rows = [l for l in rows if l.startswith("| ")]
     assert len(rows) == len(config["items"])
+
+
+def test_gates_report_must_blocker_separately(config, root):
+    victim = _must(config)[0]
+    decision = decide(config, root, _records(config, None, [victim]))
+    gates = decision["gates"]
+    assert gates["must_gate"] is False
+    assert gates["must_fail_count"] == 1
+    assert gates["must_total"] == len(_must(config))
+    assert gates["should_gate"] is True
+    assert decision["releasable"] is False
+    rendered = release_rule.render_markdown(decision)
+    assert "总体放行：否" in rendered
+    assert "| 必须项 |" in rendered
+
+
+def test_gates_report_should_threshold_breach(config, root):
+    threshold = config["meta"]["release_rule"]["should_threshold"]
+    fails = _should(config)[:threshold + 1]
+    decision = decide(config, root, _records(config, None, fails))
+    gates = decision["gates"]
+    assert gates["must_gate"] is True
+    assert gates["should_gate"] is False
+    assert gates["should_total"] == len(_should(config))
+    assert gates["pending_gate"] is True
+    assert decision["releasable"] is False
 
 
 def test_render_escapes_pipe_characters(config, root):

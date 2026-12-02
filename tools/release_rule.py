@@ -137,6 +137,19 @@ def decide(items: Iterable[dict[str, Any]], records: dict[str, Any],
     return {
         "releasable": releasable,
         "blockers": blockers,
+        "gates": {
+            "must_gate": not must_fail,
+            "must_gate_rule": "必须项不通过 0 项才通过本门禁",
+            "must_total": len(must),
+            "must_fail_count": len(must_fail),
+            "should_gate": len(should_fail) <= threshold,
+            "should_gate_rule": "建议项不通过不超过 " + str(threshold) + " 项才通过本门禁",
+            "should_total": len(should),
+            "should_fail_count": len(should_fail),
+            "pending_gate": not pending,
+            "pending_rule": "未判定 0 项才通过本门禁",
+            "pending_count": len(pending),
+        },
         "release_day": release_day.isoformat(),
         "counts": {
             "total": len(rows),
@@ -156,9 +169,28 @@ def decide(items: Iterable[dict[str, Any]], records: dict[str, Any],
 
 def render_markdown(decision: dict[str, Any]) -> str:
     """Human readable table for the audit log; the JSON beside it is the machine copy."""
+    gates = decision.get("gates", {})
+    gate_lines = [
+        "# 放行门禁逐条结论",
+        "",
+        "| 门禁 | 规则 | 计数 | 结论 |",
+        "| --- | --- | --- | --- |",
+        "| 必须项 | " + str(gates.get("must_gate_rule", "")) + " | "
+        + str(gates.get("must_fail_count", 0)) + " / " + str(gates.get("must_total", 0))
+        + " 项不通过 | " + ("通过" if gates.get("must_gate") else "不通过") + " |",
+        "| 建议项 | " + str(gates.get("should_gate_rule", "")) + " | "
+        + str(gates.get("should_fail_count", 0)) + " / " + str(gates.get("should_total", 0))
+        + " 项不通过 | " + ("通过" if gates.get("should_gate") else "不通过") + " |",
+        "| 未判定项 | " + str(gates.get("pending_rule", "")) + " | "
+        + str(gates.get("pending_count", 0)) + " 项 | "
+        + ("通过" if gates.get("pending_gate") else "不通过") + " |",
+        "",
+        "总体放行：" + ("是" if decision["releasable"] else "否"),
+        "",
+    ]
     head = ("| 项 | 组 | 级别 | 结论 | 实测值 | 证据 |",
             "| --- | --- | --- | --- | --- | --- |")
-    lines = list(head)
+    lines = gate_lines + list(head)
     for row in decision["rows"]:
         level = "必须" if row["must"] else "建议"
         verdict = {"pass": "通过", "fail": "不通过", "pending": "未判定"}[row["verdict"]]
