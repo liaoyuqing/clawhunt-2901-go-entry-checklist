@@ -33,7 +33,7 @@
 | `stubs/iam_stub.py` | 统一身份（S2-IAM）接口桩，纯内存，不联网 |
 | `tools/make_demo_evidence.py` | 生成示例证据文件 |
 | `tools/render_demo.py` | 由审计结果生成填写示例 |
-| `tests/` | pytest 用例，58 个（含 4 个 HTTP 通道安全约束对照、3 个重放时效对照、2 个两套数据集同源对照） |
+| `tests/` | pytest 用例，68 个（含 5 个 HTTP 通道地址约束、4 个内网目标拦截、3 个重放时效、5 个打印前惰性校验、2 个两套数据集同源对照） |
 | `docs/checks/` | 全部实跑日志：审计、校验、测试 |
 
 ## 三、环境与依赖
@@ -144,7 +144,7 @@ python tools/verify_checklist.py --selftest
 python tools/verify_pdf.py
 ```
 
-实测结果：pytest 58 个用例全部通过；`verify_checklist.py --selftest` 51 条检查全部通过；`verify_pdf.py` 9 条检查全部通过，PDF 7 页，抽出 7388 个字符。日志分别在 `docs/checks/pytest.log`、`docs/checks/verify-checklist.log`、`docs/checks/verify-pdf.log`。
+实测结果：pytest 68 个用例全部通过；`verify_checklist.py --selftest` 51 条检查全部通过；`verify_pdf.py` 9 条检查全部通过，PDF 7 页，抽出 7388 个字符。日志分别在 `docs/checks/pytest.log`、`docs/checks/verify-checklist.log`、`docs/checks/verify-pdf.log`。
 
 `--selftest` 是关键：它把配置改坏再要求校验报错，避免出现「永远绿」的假校验。它覆盖项数降到 35、抹掉一个组、某项判定方式为空、判定方式写成确认正常、阈值改成 5 但文档仍写 3、文档删掉放行规则章节六种改坏方式，每种都要求检查报红。
 
@@ -181,6 +181,8 @@ python tools/verify_pdf.py
 - 判定引擎只做只读观测，不写目标系统。
 - 重放通道只用于演示与回归：观测文件必须写明采集时间，采集时间与判定日相差超过 7 天直接拒绝载入；用重放跑的审计会在日志里印出「仅作演示，不能作为放行依据」，并在 `audit.json` 的 `meta.demo_only` 标记为真。真实判定必须走 HTTP 实探或只读数据适配器。三条约束各有测试（`tests/test_transports.py`）。
 - HTTP 观测通道是显式选项，默认不启用，必须指定 `--base-url` 才会实例化；构造时强制要求 https 地址、拒绝地址里带凭据，只发匿名 GET，不带 cookie、不带授权头、不带请求体，也只保留状态码、跳转地址与证书到期日，不保留响应体。需要业务数据的项由只读数据适配器提供，不走该通道。
+- 该通道同时拦截服务端请求伪造：目标不能是回环地址、私网段、链路本地段、保留段，也不能是无域名后缀的单标签主机或内部域名，构造时按字面判断，实际发请求前再解析一次并复核全部解析结果（只在解析阶段生效，无法抵御解析后重绑定的攻击者，因此生产环境仍应在出网侧做白名单）。九条地址约束都有测试。
+- 打印 PDF 前先静态校验 HTML：出现内联脚本、内联事件属性、iframe 或 object 嵌入、javascript 伪协议、外部 http 地址任一项即拒绝打印，校验不通过就不会启动浏览器；浏览器以无头模式、独立临时配置目录、禁用扩展与后台联网启动，HTML 自带全部样式，不引用任何外部资源。五条拦截各有测试。
 
 ## 八、已知限制
 

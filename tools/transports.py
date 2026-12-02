@@ -13,6 +13,7 @@ account and are served by the SQL adapter described in README.
 from __future__ import annotations
 
 import datetime as dt
+import ipaddress
 import json
 import socket
 import ssl
@@ -105,10 +106,15 @@ class HttpTransport:
             raise ValueError("HTTP 观测通道只接受 https 地址，明文探测未实现")
         if "@" in base_url.split("//", 1)[-1].split("/", 1)[0]:
             raise ValueError("地址里不能带账号口令，观测通道不接受凭据")
+        host = _host_of(base_url)
+        if not host:
+            raise ValueError("地址缺少主机名")
+        _refuse_internal_host(host)
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
 
     def _open(self, url: str, follow: bool):
+        _resolve_public(_host_of(url))
         handlers = [] if follow else [_NoRedirect()]
         opener = urllib.request.build_opener(*handlers)
         try:
@@ -148,6 +154,57 @@ class HttpTransport:
 
 def _host_of(base_url: str) -> str:
     return base_url.split("//", 1)[-1].split("/", 1)[0].split(":", 1)[0]
+
+
+_INTERNAL_SUFFIXES = (".internal", ".local", ".localdomain", ".home.arpa", ".intranet", ".lan")
+
+
+def _ip_of(host: str):
+    """Return the parsed address when the host is an IP literal, otherwise None."""
+    try:
+        return ipaddress.ip_address(host.strip("[]"))
+    except ValueError:
+        return None
+
+
+def _refuse_internal_host(host: str) -> None:
+    """Reject loopback, private, link local, reserved and internal names up front.
+
+    A probe that can be pointed at an internal address is a server side request forgery
+    gadget, so the target is validated before any socket is opened instead of after.
+    """
+    name = host.strip().lower()
+    if not name:
+        raise ValueError("地址缺少主机名")
+    if "." not in name:
+        raise ValueError("观测目标必须是有域名的公网主机，单标签主机一律拒绝：" + name)
+    if name.endswith(_INTERNAL_SUFFIXES):
+        raise ValueError("观测目标不能是内部域名：" + name)
+    address = _ip_of(name)
+    if address is not None:
+        if (address.is_private or address.is_loopback or address.is_link_local
+                or address.is_reserved or address.is_multicast or address.is_unspecified):
+            raise ValueError("观测目标不能是内网或保留地址：" + name)
+
+
+def _resolve_public(host: str) -> None:
+    """Resolve the host and refuse it when any answer lands in a non public range.
+
+    Best effort only: it catches a name that points inside, it does not defeat a rebinding
+    attacker between this check and the connection.
+    """
+    _refuse_internal_host(host)
+    try:
+        infos = socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
+    except socket.gaierror as exc:
+        raise TransportError("无法解析观测目标：" + host + "（" + str(exc) + "）")
+    for info in infos:
+        address = _ip_of(info[4][0])
+        if address is None:
+            continue
+        if (address.is_private or address.is_loopback or address.is_link_local
+                or address.is_reserved or address.is_unspecified):
+            raise ValueError("观测目标解析到内网地址，已拒绝：" + host)
 
 
 def _tcp_open(host: str, port: int, timeout: float) -> bool:

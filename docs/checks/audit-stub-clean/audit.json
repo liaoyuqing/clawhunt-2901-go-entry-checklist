@@ -1,7 +1,9 @@
 {
   "meta": {
     "doc_id": "S4-GO-002-ENTRY",
-    "judgment_day": "2026-12-02"
+    "judgment_day": "2026-12-02",
+    "transport": "stub",
+    "demo_only": false
   },
   "decision": {
     "releasable": true,
