@@ -26,9 +26,9 @@ import release_rule  # noqa: E402
 from transports import FixtureTransport, HttpTransport, TransportError, UnsupportedChecker  # noqa: E402
 
 
-def _transport(args):
+def _transport(args, day=None):
     if args.transport == "fixture":
-        return FixtureTransport(args.observations)
+        return FixtureTransport(args.observations, judgment_day=day)
     if args.transport == "stub":
         from stub_transport import StubTransport
 
@@ -50,8 +50,8 @@ def cmd_item(args) -> int:
     if "check" not in item:
         print(item["id"] + " 需要人工取证，判定方式：" + item["method"])
         return 2
-    transport = _transport(args)
     day = probe_engine.resolve_day(args.day)
+    transport = _transport(args, day)
     try:
         raw = transport.observe(item["id"], item["check"]["checker"], item["check"].get("params", {}))
     except UnsupportedChecker as exc:
@@ -86,7 +86,7 @@ def cmd_audit(args) -> int:
 
     probes = {}
     if args.transport == "stub":
-        transport = _transport(args)
+        transport = _transport(args, day)
         for item in cfg["items"]:
             if "check" not in item:
                 continue
@@ -98,7 +98,11 @@ def cmd_audit(args) -> int:
             except TransportError as exc:
                 probes[item["id"]] = {"verdict": "fail", "measured": "观测失败：" + str(exc)}
     elif args.observations:
-        transport = FixtureTransport(args.observations)
+        try:
+            transport = FixtureTransport(args.observations, judgment_day=day)
+        except TransportError as exc:
+            print("观测不可用：" + str(exc))
+            return 2
         for item in cfg["items"]:
             if "check" not in item:
                 continue
@@ -114,7 +118,9 @@ def cmd_audit(args) -> int:
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
-    payload = {"meta": {"doc_id": cfg["meta"]["doc_id"], "judgment_day": day.isoformat()},
+    payload = {"meta": {"doc_id": cfg["meta"]["doc_id"], "judgment_day": day.isoformat(),
+                        "transport": args.transport,
+                        "demo_only": args.transport == "fixture"},
                "decision": decision}
     (out_dir / "audit.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -128,6 +134,8 @@ def cmd_audit(args) -> int:
             + "，阈值 " + str(c["should_threshold"]) + "）"
             + "，未判定 " + str(c["pending"]) + " 项")
     print(head)
+    if args.transport == "fixture":
+        print("注意：本次观测来自重放文件，判定结果仅作演示，不能作为放行依据；正式判定须用 --transport http 或数据源适配器。")
     for group, bucket in decision["groups"].items():
         line = ("  " + group + " 共 " + str(bucket["total"]) + " 项，通过 " + str(bucket["pass"])
                 + "，不通过 " + str(bucket["fail"]) + "，未判定 " + str(bucket["pending"]))

@@ -94,6 +94,21 @@ def test_unknown_token_is_rejected():
         iam_stub.resolve_scope("tok-not-issued")
 
 
+def test_both_datasets_come_from_the_same_builder():
+    """Clean and dirty are one constructor with different input, not two implementations."""
+    assert iam_stub.CLEAN == iam_stub.build_dataset(dirty=False)
+    assert iam_stub.DIRTY == iam_stub.build_dataset(dirty=True)
+    assert [sorted(a) for a in iam_stub.CLEAN.accounts[:3]] == \
+           [sorted(a) for a in iam_stub.DIRTY.accounts[:3]]
+
+
+def test_dirty_dataset_differs_only_in_data_not_in_checkers(config):
+    """Same item ids, same checkers, same params: only the served rows change."""
+    clean_ids = sorted(r for r in verdicts(config, iam_stub.CLEAN))
+    dirty_ids = sorted(r for r in verdicts(config, iam_stub.DIRTY))
+    assert clean_ids == dirty_ids
+
+
 def test_session_credential_cannot_be_replayed():
     used: set[str] = set()
     first = iam_stub.verify_session("cred-abc-123456", used)

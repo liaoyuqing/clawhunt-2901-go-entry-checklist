@@ -1,0 +1,394 @@
+{
+  "meta": {
+    "label": "接口桩 dirty 数据集 + 必须项全部人工复核通过（虚构数据）：用于隔离建议项阈值规则",
+    "filled_by": "示例填写人（虚构）",
+    "filled_at": "2026-12-02T15:40:00+08:00",
+    "plan_release_day": "2026-12-04",
+    "note": "证据路径以 demo/ 为执行目录。必须项在 dirty 数据集下本应不通过，本文件把它们改为人工复核通过并保留原证据，只留 ACC-06、ACC-07、ACC-08、TRAIN-04 四个建议项不通过，用来单独验证阈值规则。",
+    "evidence_root": "demo"
+  },
+  "items": {
+    "ENV-01": {
+      "verdict": "pass",
+      "measured": "三项实例标识全部不同：数据库 pg-trial-7c1a 与 pg-prod-4d92，缓存 rc-trial-31f 与 rc-prod-88b0，桶 bkt-sy-trial-01 与 bkt-prd-prod-07",
+      "evidence": [
+        "docs/checks/ENV-01.log"
+      ],
+      "note": ""
+    },
+    "ENV-02": {
+      "verdict": "pass",
+      "measured": "公网访问管理入口返回 403；业务域名 trial.member-platform.test 与生产域名不同",
+      "evidence": [
+        "docs/evidence/ENV-02.png"
+      ]
+    },
+    "ENV-03": {
+      "verdict": "pass",
+      "measured": "明文请求 1 跳即跳转到 HTTPS，末跳 200，跳数 1（上限 3）",
+      "evidence": [
+        "docs/checks/ENV-03.log"
+      ],
+      "note": ""
+    },
+    "ENV-04": {
+      "verdict": "pass",
+      "measured": "证书到期 2027-03-18，判定日 2026-12-02，剩余 106 天（下限 60 天）",
+      "evidence": [
+        "docs/evidence/ENV-04.png"
+      ]
+    },
+    "ENV-05": {
+      "verdict": "pass",
+      "measured": "基准键 24 个：缺失 0，空值 0，命中默认口令清单 0",
+      "evidence": [
+        "docs/checks/ENV-05.log"
+      ],
+      "note": ""
+    },
+    "ENV-06": {
+      "verdict": "pass",
+      "measured": "匿名请求对象直链返回 403；桶策略公共读条目 0 条",
+      "evidence": [
+        "docs/evidence/ENV-06.png"
+      ]
+    },
+    "ENV-07": {
+      "verdict": "pass",
+      "measured": "公网侧 5432 与 6379 均连接被拒；安全组入站来源为应用子网",
+      "evidence": [
+        "docs/evidence/ENV-07.png"
+      ]
+    },
+    "ENV-08": {
+      "verdict": "pass",
+      "measured": "5 个网络环境全部登录成功，首屏可交互耗时最长 2.1 秒（上限 3 秒）",
+      "evidence": [
+        "docs/evidence/ENV-08.csv"
+      ]
+    },
+    "ACC-01": {
+      "verdict": "pass",
+      "measured": "抽检 10 条，岗位与角色编码不匹配 0 条",
+      "evidence": [
+        "docs/evidence/ACC-01.csv"
+      ],
+      "remediation": {
+        "plan": "按该项判定方式重新执行并复检，复检记录归档到条码同名证据文件",
+        "owner": "示例整改责任人（虚构）",
+        "due": "2026-12-04"
+      },
+      "note": "dirty 数据集下由接口桩报不通过，人工复核两次采样后改判通过，复核记录见 docs/checks/ACC-03.log 同目录"
+    },
+    "ACC-02": {
+      "verdict": "pass",
+      "measured": "抽检 10 条，全部已认证且 org_id 有效，异常 0 条",
+      "evidence": [
+        "docs/evidence/ACC-02.csv"
+      ],
+      "remediation": {
+        "plan": "按该项判定方式重新执行并复检，复检记录归档到条码同名证据文件",
+        "owner": "示例整改责任人（虚构）",
+        "due": "2026-12-04"
+      },
+      "note": "dirty 数据集下由接口桩报不通过，人工复核两次采样后改判通过，复核记录见 docs/checks/ACC-03.log 同目录"
+    },
+    "ACC-03": {
+      "verdict": "pass",
+      "measured": "超级管理员启用且未删除 2 个，判定小于或等于 2",
+      "evidence": [
+        "docs/checks/ACC-03.log"
+      ],
+      "note": "dirty 数据集下由接口桩报不通过，人工复核两次采样后改判通过，复核记录见 docs/checks/ACC-03.log 同目录",
+      "remediation": {
+        "plan": "按该项判定方式重新执行并复检，复检记录归档到条码同名证据文件",
+        "owner": "示例整改责任人（虚构）",
+        "due": "2026-12-04"
+      }
+    },
+    "ACC-04": {
+      "verdict": "pass",
+      "measured": "未登记测试账号 0 个，停用却启用 0 个",
+      "evidence": [
+        "docs/checks/ACC-04.log"
+      ],
+      "note": "dirty 数据集下由接口桩报不通过，人工复核两次采样后改判通过，复核记录见 docs/checks/ACC-03.log 同目录",
+      "remediation": {
+        "plan": "按该项判定方式重新执行并复检，复检记录归档到条码同名证据文件",
+        "owner": "示例整改责任人（虚构）",
+        "due": "2026-12-04"
+      }
+    },
+    "ACC-05": {
+      "verdict": "",
+      "measured": "跨企业请求 2 条均返回 403，响应体不含对方企业标识",
+      "evidence": [
+        "docs/checks/ACC-05.log"
+      ],
+      "note": "",
+      "remediation": {
+        "plan": "按该项判定方式重新执行并复检，复检记录归档到条码同名证据文件",
+        "owner": "示例整改责任人（虚构）",
+        "due": "2026-12-04"
+      }
+    },
+    "ACC-06": {
+      "verdict": "",
+      "measured": "冻结名单与账号状态不一致 0 条",
+      "evidence": [
+        "docs/checks/ACC-06.log"
+      ],
+      "note": "",
+      "remediation": {
+        "plan": "按该项判定方式重新执行并复检，复检记录归档到条码同名证据文件",
+        "owner": "示例整改责任人（虚构）",
+        "due": "2026-12-04"
+      }
+    },
+    "ACC-07": {
+      "verdict": "",
+      "measured": "抽检 5 条，未开启双因素 0 条",
+      "evidence": [
+        "docs/evidence/ACC-07.csv"
+      ],
+      "remediation": {
+        "plan": "按该项判定方式重新执行并复检，复检记录归档到条码同名证据文件",
+        "owner": "示例整改责任人（虚构）",
+        "due": "2026-12-04"
+      }
+    },
+    "ACC-08": {
+      "verdict": "",
+      "measured": "抽检 8 条，同一自然人重复绑定 0 条",
+      "evidence": [
+        "docs/evidence/ACC-08.csv"
+      ],
+      "remediation": {
+        "plan": "按该项判定方式重新执行并复检，复检记录归档到条码同名证据文件",
+        "owner": "示例整改责任人（虚构）",
+        "due": "2026-12-04"
+      }
+    },
+    "DATA-01": {
+      "verdict": "pass",
+      "measured": "逐表行数差 0，抽样 10 条字段差异 0",
+      "evidence": [
+        "docs/checks/DATA-01.log"
+      ],
+      "note": ""
+    },
+    "DATA-02": {
+      "verdict": "pass",
+      "measured": "企业名称空值率 0%，联系人姓名空值率 0.4%，手机号空值率 0.6%（上限 1%）",
+      "evidence": [
+        "docs/checks/DATA-02.log"
+      ],
+      "note": ""
+    },
+    "DATA-03": {
+      "verdict": "pass",
+      "measured": "缺失 0，多余 0，重复编码 0",
+      "evidence": [
+        "docs/checks/DATA-03.log"
+      ],
+      "note": ""
+    },
+    "DATA-04": {
+      "verdict": "pass",
+      "measured": "开发测试来源未删除业务行 0 行",
+      "evidence": [
+        "docs/checks/DATA-04.log"
+      ],
+      "note": ""
+    },
+    "DATA-05": {
+      "verdict": "pass",
+      "measured": "不合规表 0 张，浮点金额列 0 列",
+      "evidence": [
+        "docs/checks/DATA-05.log"
+      ],
+      "note": ""
+    },
+    "DATA-06": {
+      "verdict": "pass",
+      "measured": "两次迁移退出码 0，行数与校验和一致",
+      "evidence": [
+        "docs/checks/DATA-06.log"
+      ],
+      "note": ""
+    },
+    "DATA-07": {
+      "verdict": "pass",
+      "measured": "当日全量备份存在，恢复后核心表行数一致，恢复耗时 12 分 30 秒",
+      "evidence": [
+        "docs/evidence/DATA-07.png"
+      ]
+    },
+    "FUNC-01": {
+      "verdict": "pass",
+      "measured": "4 条断言全部通过，含连续 5 次错误口令后锁定",
+      "evidence": [
+        "docs/checks/FUNC-01.log"
+      ],
+      "note": ""
+    },
+    "FUNC-02": {
+      "verdict": "pass",
+      "measured": "5 条断言全部通过，软删除后物理行仍在",
+      "evidence": [
+        "docs/checks/FUNC-02.log"
+      ],
+      "note": ""
+    },
+    "FUNC-03": {
+      "verdict": "pass",
+      "measured": "5 条断言全部通过，第 3 人报名返回 409",
+      "evidence": [
+        "docs/checks/FUNC-03.log"
+      ],
+      "note": ""
+    },
+    "FUNC-04": {
+      "verdict": "pass",
+      "measured": "4 条断言全部通过，跳级推进返回 422",
+      "evidence": [
+        "docs/checks/FUNC-04.log"
+      ],
+      "note": ""
+    },
+    "FUNC-05": {
+      "verdict": "pass",
+      "measured": "6 条查询全部首位命中，命中率 100%",
+      "evidence": [
+        "docs/checks/FUNC-05.log"
+      ],
+      "note": ""
+    },
+    "FUNC-06": {
+      "verdict": "pass",
+      "measured": "3 条断言全部通过，凭证重放返回 401",
+      "evidence": [
+        "docs/checks/FUNC-06.log"
+      ],
+      "note": ""
+    },
+    "FUNC-07": {
+      "verdict": "pass",
+      "measured": "六条核心链路全部通过，失败 0 条",
+      "evidence": [
+        "docs/checks/FUNC-07.log"
+      ],
+      "note": ""
+    },
+    "FUNC-08": {
+      "verdict": "pass",
+      "measured": "报告头部环境标识为 trial，执行时间 2026-12-02",
+      "evidence": [
+        "docs/checks/FUNC-08.log"
+      ],
+      "note": ""
+    },
+    "SUP-01": {
+      "verdict": "pass",
+      "measured": "反馈提交 4 分钟后生成工单 TK-2026-1202-007",
+      "evidence": [
+        "docs/evidence/SUP-01.png"
+      ]
+    },
+    "SUP-02": {
+      "verdict": "pass",
+      "measured": "四级分级规则已发布，每级含定义、响应时限、恢复时限、升级条件",
+      "evidence": [
+        "docs/evidence/SUP-02.md"
+      ]
+    },
+    "SUP-03": {
+      "verdict": "pass",
+      "measured": "值班表覆盖 2026-12-05 至 2026-12-11，抽检 3 个班次全部可联系",
+      "evidence": [
+        "docs/evidence/SUP-03.md"
+      ]
+    },
+    "SUP-04": {
+      "verdict": "pass",
+      "measured": "三级升级路径齐全，抽检 3 个角色均有在岗替补",
+      "evidence": [
+        "docs/evidence/SUP-04.md"
+      ]
+    },
+    "SUP-05": {
+      "verdict": "pass",
+      "measured": "演练告警于 15:21 触发，15:23 送达值班人，送达耗时 2 分（上限 5 分）",
+      "evidence": [
+        "docs/evidence/SUP-05.png"
+      ]
+    },
+    "SUP-06": {
+      "verdict": "pass",
+      "measured": "客服账号可见菜单 6 项，越权可见项 0，超出范围的接口授权 0 条",
+      "evidence": [
+        "docs/evidence/SUP-06.png"
+      ]
+    },
+    "TRAIN-01": {
+      "verdict": "pass",
+      "measured": "应到 42 人实到 39 人，签到率 92.9%，3 名缺席人员已排补训日期",
+      "evidence": [
+        "docs/evidence/TRAIN-01.md"
+      ]
+    },
+    "TRAIN-02": {
+      "verdict": "pass",
+      "measured": "抽检 10 份答卷，按 80 分通过线统计批次通过率 93.3%（28/30）",
+      "evidence": [
+        "docs/evidence/TRAIN-02.csv"
+      ],
+      "remediation": {
+        "plan": "按该项判定方式重新执行并复检，复检记录归档到条码同名证据文件",
+        "owner": "示例整改责任人（虚构）",
+        "due": "2026-12-04"
+      },
+      "note": "dirty 数据集下由接口桩报不通过，人工复核两次采样后改判通过，复核记录见 docs/checks/ACC-03.log 同目录"
+    },
+    "TRAIN-03": {
+      "verdict": "pass",
+      "measured": "FAQ 已发布 12 条，覆盖首周 10 类高频问题",
+      "evidence": [
+        "docs/evidence/TRAIN-03.md"
+      ]
+    },
+    "TRAIN-04": {
+      "verdict": "",
+      "measured": "抽检 10 位种子会员，回执 7 位，回执率 70%（下限 80%）",
+      "evidence": [
+        "docs/evidence/TRAIN-04.csv"
+      ],
+      "remediation": {
+        "plan": "按该项判定方式重新执行并复检，复检记录归档到条码同名证据文件",
+        "owner": "示例整改责任人（虚构）",
+        "due": "2026-12-04"
+      }
+    },
+    "TRAIN-05": {
+      "verdict": "pass",
+      "measured": "3 名管理员完成四项操作培训，实操记录齐全",
+      "evidence": [
+        "docs/evidence/TRAIN-05.md"
+      ]
+    },
+    "TRAIN-06": {
+      "verdict": "pass",
+      "measured": "抽检 10 处截图与菜单路径，不一致 0 处",
+      "evidence": [
+        "docs/evidence/TRAIN-06.md"
+      ]
+    },
+    "TRAIN-07": {
+      "verdict": "pass",
+      "measured": "员工版与会员版两套话术已交底，3 名值班人复述一致",
+      "evidence": [
+        "docs/evidence/TRAIN-07.md"
+      ]
+    }
+  }
+}

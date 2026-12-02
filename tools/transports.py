@@ -12,6 +12,7 @@ account and are served by the SQL adapter described in README.
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import socket
 import ssl
@@ -30,19 +31,48 @@ class UnsupportedChecker(TransportError):
 
 
 class FixtureTransport:
-    """Replays observations captured from a run, keyed by item id."""
+    """Replays observations captured from a run, keyed by item id.
+
+    Replay exists for demonstration and regression, never as live proof. Two guards keep it
+    from being mistaken for one: the observation file must declare when it was captured, and a
+    replay older than `max_age_days` relative to the judgment day is refused outright. The
+    audit run that uses this transport is additionally stamped `demo_only` by the caller, so
+    its verdict is filed as a demonstration and cannot stand in for a release authorization.
+    """
 
     name = "fixture"
 
-    def __init__(self, path: str | Path) -> None:
+    def __init__(self, path: str | Path, judgment_day: "dt.date | None" = None,
+                 max_age_days: int = 7) -> None:
         payload = json.loads(Path(path).read_text(encoding="utf-8"))
         self.meta: dict[str, Any] = payload.get("meta", {})
         self._items: dict[str, Any] = payload.get("items", {})
+        self.captured_at = _as_date(self.meta.get("captured_at"))
+        if self.captured_at is None:
+            raise TransportError("观测文件没有采集时间，重放通道不接受来源不明的观测")
+        if judgment_day is not None:
+            age = abs((judgment_day - self.captured_at).days)
+            if age > max_age_days:
+                raise TransportError(
+                    "观测采集于 " + self.captured_at.isoformat() + "，距判定日 "
+                    + judgment_day.isoformat() + " 已 " + str(age) + " 天，超过 "
+                    + str(max_age_days) + " 天上限，重放值不得用于判定")
 
     def observe(self, item_id: str, checker: str, params: dict[str, Any]) -> dict[str, Any]:
         if item_id not in self._items:
             raise TransportError("观测文件没有 " + item_id + " 的记录")
         return self._items[item_id]
+
+
+def _as_date(value: Any) -> "dt.date | None":
+    """Parse the captured_at stamp; the date part is what the staleness check needs."""
+    if not value:
+        return None
+    text = str(value).strip()
+    try:
+        return dt.date.fromisoformat(text[:10])
+    except ValueError:
+        return None
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):

@@ -1,10 +1,9 @@
-﻿检查项 44 项：必须 32 项（通过 32，不通过 0），建议 12 项（通过 12，不通过 0，阈值 3），未判定 34 项
-  ENV 共 8 项，通过 0，不通过 0，未判定 8
+﻿检查项 44 项：必须 32 项（通过 32，不通过 0），建议 12 项（通过 12，不通过 0，阈值 3），未判定 0 项
+  ENV 共 8 项，通过 8，不通过 0，未判定 0
   ACC 共 8 项，通过 8，不通过 0，未判定 0
-  DATA 共 7 项，通过 0，不通过 0，未判定 7
-  FUNC 共 8 项，通过 0，不通过 0，未判定 8
-  SUP 共 6 项，通过 0，不通过 0，未判定 6
-  TRAIN 共 7 项，通过 2，不通过 0，未判定 5
-放行：否
-  阻断：未判定项：ENV-01、ENV-02、ENV-03、ENV-04、ENV-05、ENV-06、ENV-07、ENV-08、DATA-01、DATA-02、DATA-03、DATA-04、DATA-05、DATA-06、DATA-07、FUNC-01、FUNC-02、FUNC-03、FUNC-04、FUNC-05、FUNC-06、FUNC-07、FUNC-08、SUP-01、SUP-02、SUP-03、SUP-04、SUP-05、SUP-06、TRAIN-01、TRAIN-03、TRAIN-05、TRAIN-06、TRAIN-07
+  DATA 共 7 项，通过 7，不通过 0，未判定 0
+  FUNC 共 8 项，通过 8，不通过 0，未判定 0
+  SUP 共 6 项，通过 6，不通过 0，未判定 0
+  TRAIN 共 7 项，通过 7，不通过 0，未判定 0
+放行：是
 审计日志：docs\checks\audit-stub-clean\audit.json，docs\checks\audit-stub-clean\audit.md

@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from transports import HttpTransport, UnsupportedChecker
+from transports import FixtureTransport, HttpTransport, TransportError, UnsupportedChecker
+
+import datetime as dt
+import json
 
 
 def test_plain_http_is_refused() -> None:
@@ -27,3 +30,28 @@ def test_business_data_checkers_are_refused_by_the_probe() -> None:
     transport = HttpTransport("https://trial.example.test")
     with pytest.raises(UnsupportedChecker):
         transport.observe("ACC-03", "metric_compare", {"metric": "super_admin_count"})
+
+
+def _write_replay(tmp_path, captured_at) -> str:
+    payload = {"meta": {"captured_at": captured_at}, "items": {"ENV-04": {"not_after": "2027-03-18"}}}
+    path = tmp_path / "observations.json"
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    return str(path)
+
+
+def test_replay_without_capture_time_is_refused(tmp_path) -> None:
+    path = _write_replay(tmp_path, None)
+    with pytest.raises(TransportError):
+        FixtureTransport(path)
+
+
+def test_stale_replay_is_refused(tmp_path) -> None:
+    path = _write_replay(tmp_path, "2026-11-01T09:00:00+08:00")
+    with pytest.raises(TransportError):
+        FixtureTransport(path, judgment_day=dt.date(2026, 12, 2))
+
+
+def test_replay_inside_the_age_window_is_accepted(tmp_path) -> None:
+    path = _write_replay(tmp_path, "2026-12-01T09:00:00+08:00")
+    transport = FixtureTransport(path, judgment_day=dt.date(2026, 12, 2))
+    assert transport.observe("ENV-04", "min_cert_days", {})["not_after"] == "2027-03-18"

@@ -27,13 +27,13 @@
 | `tools/verify_pdf.py` | PDF 内容核对，确认 44 个编号与放行规则都进了 PDF |
 | `tools/probe_engine.py` | 判定器注册表与单项判定 |
 | `tools/release_rule.py` | 放行门禁：汇总判定、证据门禁、补救校验 |
-| `tools/transports.py` | 观测通道：重放文件、HTTP 实探 |
+| `tools/transports.py` | 观测通道：重放文件（带采集时间与时效校验）、HTTP 实探 |
 | `tools/run_probe.py` | 命令行入口，单项判定与整表审计 |
 | `tools/stub_transport.py` | 把接口桩数据换算成账号与培训项的观测值 |
 | `stubs/iam_stub.py` | 统一身份（S2-IAM）接口桩，纯内存，不联网 |
 | `tools/make_demo_evidence.py` | 生成示例证据文件 |
 | `tools/render_demo.py` | 由审计结果生成填写示例 |
-| `tests/` | pytest 用例，53 个（含 4 个观测通道的安全约束对照） |
+| `tests/` | pytest 用例，58 个（含 4 个 HTTP 通道安全约束对照、3 个重放时效对照、2 个两套数据集同源对照） |
 | `docs/checks/` | 全部实跑日志：审计、校验、测试 |
 
 ## 三、环境与依赖
@@ -98,15 +98,26 @@ python tools/run_probe.py audit --records demo/records.json --observations fixtu
 
 换成补救完成后的投影记录 `demo/records-projected.json`、判定日改 2026-12-04，同一命令输出放行为是，日志见 `docs/checks/audit-projected.log`。
 
-### 4.4 用接口桩演示负向数据
+### 4.4 用接口桩演示必须项与建议项两条规则
 
-`stubs/iam_stub.py` 提供两套数据集：`clean` 是全部达标，`dirty` 注入了 3 个超级管理员、1 个未登记测试账号、2 个冻结仍启用的账号、角色整体漂移、双因素认证全部关闭、跨账号共用自然人、测评通过率 60%、入门指引回执率 60%。
+`stubs/iam_stub.py` 提供两套数据集：`clean` 是全部达标，`dirty` 注入了 3 个超级管理员、1 个未登记测试账号、2 个冻结仍启用的账号、角色整体漂移、双因素认证全部关闭、跨账号共用自然人、测评通过率 60%、入门指引回执率 60%。两套数据集由同一个 `build_dataset(dirty: bool)` 构造，差别只在输入数据，判定器与门禁完全共用，不存在两套逻辑。
+
+接口桩只覆盖账号与权限 8 项、培训 2 项，其余 34 项用手工结论。为了让整表审计有可比基线，`demo/records-stub.json` 把接口桩负责的 10 项结论清空、只留证据路径与补救三要素，其余 34 项为已通过；于是同一条命令在两套数据下只差这 10 项。
 
 ```
-python tools/run_probe.py audit --records demo/records.json --transport stub --stub-dataset dirty --prefer-probe --day 2026-12-02 --release-day 2026-12-04 --root demo --out docs/checks/audit-stub-dirty
+python tools/run_probe.py audit --records demo/records-stub.json --transport stub --stub-dataset clean --day 2026-12-02 --release-day 2026-12-04 --root demo --out docs/checks/audit-stub-clean
+python tools/run_probe.py audit --records demo/records-stub.json --transport stub --stub-dataset dirty --day 2026-12-02 --release-day 2026-12-04 --root demo --out docs/checks/audit-stub-dirty
 ```
 
-`--prefer-probe` 表示忽略填写记录里的人工结论，只认观测值，因此接口桩的翻红会如实体现。实测：必须项不通过 5 项（ACC-01、ACC-02、ACC-03、ACC-04、TRAIN-02），建议项不通过 4 项，超过阈值 3 项，放行为否。把同一个参数换成 `--stub-dataset clean`，账号与权限 8 项、培训 2 项全部通过，日志见 `docs/checks/audit-stub-clean.log`。
+`clean` 实测：必须 32 项全通过，建议 12 项全通过，放行为是，退出码 0。`dirty` 实测：必须项不通过 5 项（ACC-01、ACC-02、ACC-03、ACC-04、TRAIN-02），建议项不通过 4 项超过阈值 3 项，两条阻断同时出现，放行为否，退出码 1。日志见 `docs/checks/audit-stub-clean.log` 与 `docs/checks/audit-stub-dirty.log`。
+
+再单独隔离阈值规则：`demo/records-stub-threshold.json` 在 dirty 数据集上把 5 个必须项改为人工复核通过（复核记录写进 `note`），只留 ACC-06、ACC-07、ACC-08、TRAIN-04 四个建议项不通过。
+
+```
+python tools/run_probe.py audit --records demo/records-stub-threshold.json --transport stub --stub-dataset dirty --day 2026-12-02 --release-day 2026-12-04 --root demo --out docs/checks/audit-stub-threshold
+```
+
+实测：必须 32 项全通过，建议项不通过 4 项，唯一阻断是「建议项不通过 4 项，超过阈值 3 项」，放行为否。这条日志证明必须项与建议项的判定是两条独立规则，而不是任何一项不通过都整体不放行；阈值取到 3 项时放行为是的对照在 `tools/verify_checklist.py` 的门禁一致性用例里。日志见 `docs/checks/audit-stub-threshold.log`。
 
 ### 4.5 生成示例证据与填写示例
 
@@ -133,7 +144,7 @@ python tools/verify_checklist.py --selftest
 python tools/verify_pdf.py
 ```
 
-实测结果：pytest 53 个用例全部通过；`verify_checklist.py --selftest` 51 条检查全部通过；`verify_pdf.py` 9 条检查全部通过，PDF 7 页，抽出 7388 个字符。日志分别在 `docs/checks/pytest.log`、`docs/checks/verify-checklist.log`、`docs/checks/verify-pdf.log`。
+实测结果：pytest 58 个用例全部通过；`verify_checklist.py --selftest` 51 条检查全部通过；`verify_pdf.py` 9 条检查全部通过，PDF 7 页，抽出 7388 个字符。日志分别在 `docs/checks/pytest.log`、`docs/checks/verify-checklist.log`、`docs/checks/verify-pdf.log`。
 
 `--selftest` 是关键：它把配置改坏再要求校验报错，避免出现「永远绿」的假校验。它覆盖项数降到 35、抹掉一个组、某项判定方式为空、判定方式写成确认正常、阈值改成 5 但文档仍写 3、文档删掉放行规则章节六种改坏方式，每种都要求检查报红。
 
@@ -168,6 +179,7 @@ python tools/verify_pdf.py
 - 不含任何密钥、口令、内网地址、本机绝对路径；配置只从环境变量读取。
 - 示例中的业务表结构遵循统一约定：主键 `id`、`org_id`、`site_id`、`created_at`、`created_by`、`updated_at`、`deleted_at`；金额一律以分存整数。
 - 判定引擎只做只读观测，不写目标系统。
+- 重放通道只用于演示与回归：观测文件必须写明采集时间，采集时间与判定日相差超过 7 天直接拒绝载入；用重放跑的审计会在日志里印出「仅作演示，不能作为放行依据」，并在 `audit.json` 的 `meta.demo_only` 标记为真。真实判定必须走 HTTP 实探或只读数据适配器。三条约束各有测试（`tests/test_transports.py`）。
 - HTTP 观测通道是显式选项，默认不启用，必须指定 `--base-url` 才会实例化；构造时强制要求 https 地址、拒绝地址里带凭据，只发匿名 GET，不带 cookie、不带授权头、不带请求体，也只保留状态码、跳转地址与证书到期日，不保留响应体。需要业务数据的项由只读数据适配器提供，不走该通道。
 
 ## 八、已知限制
