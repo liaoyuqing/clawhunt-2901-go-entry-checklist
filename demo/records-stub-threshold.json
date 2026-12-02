@@ -67,6 +67,13 @@
         "docs/evidence/ENV-08.csv"
       ]
     },
+    "ENV-09": {
+      "verdict": "pass",
+      "measured": "扫描 87 个文本文件，四类模式命中 0 处（阈值 0 处）",
+      "evidence": [
+        "docs/checks/ENV-09.log"
+      ]
+    },
     "ACC-01": {
       "verdict": "pass",
       "measured": "抽检 10 条，岗位与角色编码不匹配 0 条",

@@ -13,7 +13,7 @@
     "gates": {
       "must_gate": true,
       "must_gate_rule": "必须项不通过 0 项才通过本门禁",
-      "must_total": 32,
+      "must_total": 33,
       "must_fail_count": 0,
       "should_gate": false,
       "should_gate_rule": "建议项不通过不超过 3 项才通过本门禁",
@@ -25,9 +25,9 @@
     },
     "release_day": "2026-12-04",
     "counts": {
-      "total": 44,
-      "must_total": 32,
-      "must_pass": 32,
+      "total": 45,
+      "must_total": 33,
+      "must_pass": 33,
       "must_fail": 0,
       "should_total": 12,
       "should_pass": 8,
@@ -37,8 +37,8 @@
     },
     "groups": {
       "ENV": {
-        "total": 8,
-        "pass": 8,
+        "total": 9,
+        "pass": 9,
         "fail": 0,
         "pending": 0
       },
@@ -182,6 +182,20 @@
         "evidence": true,
         "evidence_paths": [
           "docs/evidence/ENV-08.csv"
+        ],
+        "reasons": [],
+        "remediation": {}
+      },
+      {
+        "id": "ENV-09",
+        "group": "ENV",
+        "must": true,
+        "verdict": "pass",
+        "source": "manual",
+        "measured": "扫描 87 个文本文件，四类模式命中 0 处（阈值 0 处）",
+        "evidence": true,
+        "evidence_paths": [
+          "docs/checks/ENV-09.log"
         ],
         "reasons": [],
         "remediation": {}
